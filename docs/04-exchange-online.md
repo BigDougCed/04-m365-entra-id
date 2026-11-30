@@ -1,19 +1,19 @@
 # 4 – Exchange Online
 
 ```powershell
-Connect-ExchangeOnline -UserPrincipalName adm-cedric@nordlicht-lab.onmicrosoft.com
+Connect-ExchangeOnline -UserPrincipalName adm-cedric@northwind-lab.onmicrosoft.com
 ```
 
 ## Shared mailboxes
 ```powershell
 # info@ for Sales, buchhaltung@ for Accounting
-New-Mailbox -Shared -Name 'NordLicht Info' -Alias info -PrimarySmtpAddress info@nordlicht-lab.onmicrosoft.com
-New-Mailbox -Shared -Name 'Buchhaltung' -Alias buchhaltung -PrimarySmtpAddress buchhaltung@nordlicht-lab.onmicrosoft.com
+New-Mailbox -Shared -Name 'Northwind Info' -Alias info -PrimarySmtpAddress info@northwind-lab.onmicrosoft.com
+New-Mailbox -Shared -Name 'Buchhaltung' -Alias buchhaltung -PrimarySmtpAddress buchhaltung@northwind-lab.onmicrosoft.com
 
 # Read & manage + appear automatically in Outlook
-Add-MailboxPermission -Identity info -User anna.schmidt@nordlicht-lab.onmicrosoft.com -AccessRights FullAccess -AutoMapping $true
+Add-MailboxPermission -Identity info -User anna.schmidt@northwind-lab.onmicrosoft.com -AccessRights FullAccess -AutoMapping $true
 # Send as the shared address
-Add-RecipientPermission -Identity info -Trustee anna.schmidt@nordlicht-lab.onmicrosoft.com -AccessRights SendAs -Confirm:$false
+Add-RecipientPermission -Identity info -Trustee anna.schmidt@northwind-lab.onmicrosoft.com -AccessRights SendAs -Confirm:$false
 
 # Keep a copy of sent items in the shared mailbox (not only in the user's own mailbox)
 Set-Mailbox info -MessageCopyForSentAsEnabled $true -MessageCopyForSendOnBehalfEnabled $true
@@ -24,7 +24,7 @@ Get-MailboxPermission info | Where-Object User -notlike 'NT AUTHORITY*'
 ## Distribution list
 ```powershell
 New-DistributionGroup -Name 'Alle Mitarbeitenden' -Alias alle -Type Distribution
-Add-DistributionGroupMember -Identity alle -Member anna.schmidt@nordlicht-lab.onmicrosoft.com
+Add-DistributionGroupMember -Identity alle -Member anna.schmidt@northwind-lab.onmicrosoft.com
 Set-DistributionGroup alle -RequireSenderAuthenticationEnabled $true   # no external senders
 ```
 
@@ -32,7 +32,7 @@ Set-DistributionGroup alle -RequireSenderAuthenticationEnabled $true   # no exte
 ```powershell
 New-TransportRule -Name 'External sender warning' -FromScope NotInOrganization -SentToScope InOrganization `
   -ApplyHtmlDisclaimerLocation Prepend -ApplyHtmlDisclaimerFallbackAction Wrap `
-  -ApplyHtmlDisclaimerText '<p style="background:#fff3cd;padding:6px;border:1px solid #e0a800">ACHTUNG: Diese E-Mail kommt von außerhalb der NordLicht Handel GmbH. Klicken Sie nicht auf Links, wenn Sie den Absender nicht kennen.</p>'
+  -ApplyHtmlDisclaimerText '<p style="background:#fff3cd;padding:6px;border:1px solid #e0a800">ACHTUNG: Diese E-Mail kommt von außerhalb der Northwind Handel GmbH. Klicken Sie nicht auf Links, wenn Sie den Absender nicht kennen.</p>'
 ```
 
 ## Troubleshooting toolkit

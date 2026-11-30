@@ -33,4 +33,4 @@ Check errors under *Licenses*; the most common one is a **missing usage location
 Important: convert the mailbox **before** the licence is removed. After the licence is gone the mailbox is deleted after 30 days.
 
 ## Hybrid note
-In a hybrid company, users come from on-prem AD (project 02/03) through **Entra Connect Sync**. Then the leaver is disabled in AD and the change syncs to the cloud. Optional lab extension: install Entra Connect on a member server and sync `OU=NordLicht`.
+In a hybrid company, users come from on-prem AD (project 02/03) through **Entra Connect Sync**. Then the leaver is disabled in AD and the change syncs to the cloud. Optional lab extension: install Entra Connect on a member server and sync `OU=Northwind`.

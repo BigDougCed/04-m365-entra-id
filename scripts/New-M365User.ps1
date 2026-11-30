@@ -12,7 +12,7 @@
     Columns: FirstName, LastName, Department, JobTitle, Manager (UPN prefix, optional)
 
 .EXAMPLE
-    .\New-M365User.ps1 -CsvPath ..\data\m365-users.csv -Domain nordlicht-lab.onmicrosoft.com -WhatIf
+    .\New-M365User.ps1 -CsvPath ..\data\m365-users.csv -Domain northwind-lab.onmicrosoft.com -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -25,7 +25,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 # Username + password helpers (same module as project 03, copied into src/ so this repo is self-contained)
-Import-Module (Join-Path (Split-Path $PSScriptRoot -Parent) 'src\NordLichtTools.psm1') -Force
+Import-Module (Join-Path (Split-Path $PSScriptRoot -Parent) 'src\NorthwindTools.psm1') -Force
 
 Connect-MgGraph -Scopes 'User.ReadWrite.All', 'Group.ReadWrite.All', 'Directory.Read.All' -NoWelcome
 
@@ -54,7 +54,7 @@ $results = foreach ($row in (Import-Csv $CsvPath -Encoding UTF8)) {
             -GivenName $row.FirstName -Surname $row.LastName `
             -UserPrincipalName $upn -MailNickname ($alias -replace '\.', '') `
             -Department $row.Department -JobTitle $row.JobTitle `
-            -CompanyName 'NordLicht Handel GmbH' -UsageLocation $UsageLocation `
+            -CompanyName 'Northwind Handel GmbH' -UsageLocation $UsageLocation `
             -PasswordProfile @{ Password = $temp; ForceChangePasswordNextSignIn = $true }
 
         New-MgGroupMember -GroupId $licenceGroupId -DirectoryObjectId $user.Id

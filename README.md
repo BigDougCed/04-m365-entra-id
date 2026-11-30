@@ -3,10 +3,10 @@
 <p align="center"><a href="https://github.com/BigDougCed/04-m365-entra-id/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/04-m365-entra-id/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Microsoft_365-D83B01?style=flat-square&logo=microsoft&logoColor=white" alt="Microsoft 365"> <img src="https://img.shields.io/badge/Entra_ID-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Entra ID"> <img src="https://img.shields.io/badge/Exchange_Online-0078D4?style=flat-square&logo=microsoftoutlook&logoColor=white" alt="Exchange Online"> <img src="https://img.shields.io/badge/Microsoft_Graph-5E5E5E?style=flat-square&logo=microsoft&logoColor=white" alt="Microsoft Graph"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"></p>
 
 > [!NOTE]
-> **Kurzfassung (DE):** Administration eines Microsoft-365-Tenants für die fiktive *NordLicht Handel GmbH*: Benutzer- und Lizenzverwaltung (gruppenbasiert), **MFA und Conditional Access** (inkl. Notfallkonten und Report-only-Test), Exchange Online (freigegebene Postfächer, Verteiler, Berechtigungen) sowie Onboarding/Offboarding per **Microsoft Graph PowerShell**. Dazu ein MFA-Registrierungsbericht für den Service Desk.
+> **Kurzfassung (DE):** Administration eines Microsoft-365-Tenants für die fiktive *Northwind Handel GmbH*: Benutzer- und Lizenzverwaltung (gruppenbasiert), **MFA und Conditional Access** (inkl. Notfallkonten und Report-only-Test), Exchange Online (freigegebene Postfächer, Verteiler, Berechtigungen) sowie Onboarding/Offboarding per **Microsoft Graph PowerShell**. Dazu ein MFA-Registrierungsbericht für den Service Desk.
 
 ## Scenario
-NordLicht moves e-mail and files to Microsoft 365. IT has to:
+Northwind moves e-mail and files to Microsoft 365. IT has to:
 1. Create users and assign licences automatically (no manual licence clicking)
 2. Enforce MFA for everyone and block old, insecure sign-in protocols
 3. Set up shared mailboxes for `info@` and `buchhaltung@`
@@ -16,7 +16,7 @@ NordLicht moves e-mail and files to Microsoft 365. IT has to:
 | Item | Value |
 |---|---|
 | Tenant | Microsoft 365 Business Premium trial (25 licences, includes Entra ID P1 + Intune) |
-| Domain | `nordlicht.onmicrosoft.com` (a custom domain is optional for the lab) |
+| Domain | `northwind-lab.onmicrosoft.com` (a custom domain is optional for the lab) |
 | Licensing | **Group-based:** member of `LIC_M365_BusinessPremium` → licence assigned automatically |
 | Admin model | Daily work with a normal account; admin roles only on separate `adm-` accounts; 2 break-glass accounts excluded from CA |
 | Usage location | `DE` (required before a licence can be assigned) |

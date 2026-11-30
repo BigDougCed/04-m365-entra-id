@@ -8,8 +8,8 @@
     otherwise the mailbox would be deleted 30 days after the licence is gone.
 
 .EXAMPLE
-    .\Invoke-M365Offboarding.ps1 -UserPrincipalName rene.lefevre@nordlicht-lab.onmicrosoft.com `
-        -ManagerUpn marek.nowak@nordlicht-lab.onmicrosoft.com -TicketNumber REQ-1077 -WhatIf
+    .\Invoke-M365Offboarding.ps1 -UserPrincipalName rene.lefevre@northwind-lab.onmicrosoft.com `
+        -ManagerUpn marek.nowak@northwind-lab.onmicrosoft.com -TicketNumber REQ-1077 -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
 param(
@@ -40,9 +40,9 @@ Write-Step "Mailbox converted to shared, FullAccess for $($manager.DisplayName)"
 
 # 3. Auto-reply in German and English
 $reply = @"
-<p>Vielen Dank f&uuml;r Ihre Nachricht. $($user.DisplayName) ist nicht mehr bei der NordLicht Handel GmbH t&auml;tig.
+<p>Vielen Dank f&uuml;r Ihre Nachricht. $($user.DisplayName) ist nicht mehr bei der Northwind Handel GmbH t&auml;tig.
 Bitte wenden Sie sich an $($manager.DisplayName) ($($manager.Mail)).</p>
-<p>Thank you for your message. $($user.DisplayName) no longer works at NordLicht Handel GmbH.
+<p>Thank you for your message. $($user.DisplayName) no longer works at Northwind Handel GmbH.
 Please contact $($manager.DisplayName) ($($manager.Mail)).</p>
 "@
 Set-MailboxAutoReplyConfiguration -Identity $UserPrincipalName -AutoReplyState Enabled `

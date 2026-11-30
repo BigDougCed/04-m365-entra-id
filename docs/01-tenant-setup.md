@@ -3,7 +3,7 @@
 ## Get a tenant
 - Start a **Microsoft 365 Business Premium** free trial from the Microsoft 365 business plans page (25 licences, about one month). It includes Exchange Online, Teams, SharePoint, **Entra ID P1** (needed for Conditional Access and group-based licensing) and **Intune**.
 - If you are eligible for the Microsoft 365 Developer Program sandbox, that works as well.
-- Use a lab-only tenant name, e.g. `nordlicht-lab`. Put a reminder in your calendar to cancel the trial before it converts to a paid subscription.
+- Use a lab-only tenant name, e.g. `northwind-lab`. Put a reminder in your calendar to cancel the trial before it converts to a paid subscription.
 
 ## Admin accounts
 | Account | Purpose | Roles |
@@ -22,6 +22,6 @@ Security Defaults already enforce basic MFA. Conditional Access gives finer cont
 4. Switch CA001/CA002 to **On** the same day
 
 ## Company branding
-Entra › *Company branding*: logo, background image, sign-in text in German ("Melden Sie sich mit Ihrem NordLicht-Konto an"). Users recognise the real sign-in page, which helps against phishing.
+Entra › *Company branding*: logo, background image, sign-in text in German ("Melden Sie sich mit Ihrem Northwind-Konto an"). Users recognise the real sign-in page, which helps against phishing.
 
 📸 `screenshots/admin-roles.png`, `screenshots/branding.png`
