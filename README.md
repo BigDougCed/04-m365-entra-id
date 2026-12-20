@@ -58,6 +58,8 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 | `CA005-AllUsers-RequireCompliantDevice` | All (excl. break-glass) | Office 365 | Require compliant device (Intune, [project 05](https://github.com/BigDougCed/05-intune-endpoint-management)) | Report-only |
 
 ## Lab evidence
+- [x] Trial with recurring billing switched off: Business Premium **EEA (no Teams)** ends on 19 Jan 2027 instead of converting to paid → [screenshot](screenshots/trial-cancellation-scheduled.png)
+- [x] Admin model: daily work separated from `adm-cedric` (Global Administrator), two unlicensed break-glass accounts `bg-admin1/2` → [users](screenshots/admin-accounts.png) · [Global Administrator members](screenshots/admin-roles.png)
 - [ ] Users and licence group in the Entra admin center → `screenshots/users-licences.png`
 - [ ] Conditional Access policy list → `screenshots/ca-policies.png`
 - [ ] Sign-in log showing "Report-only: success/failure" for CA001 → `screenshots/ca-report-only.png`
