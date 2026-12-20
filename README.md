@@ -61,7 +61,7 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 - [x] Trial with recurring billing switched off: Business Premium **EEA (no Teams)** ends on 19 Jan 2027 instead of converting to paid → [screenshot](screenshots/trial-cancellation-scheduled.png)
 - [x] Admin model: daily work separated from `adm-cedric` (Global Administrator), two unlicensed break-glass accounts `bg-admin1/2` → [users](screenshots/admin-accounts.png) · [Global Administrator members](screenshots/admin-roles.png)
 - [x] Groups `LIC_M365_BusinessPremium` and `GG_Management/Sales/Accounting/Warehouse/IT` created with Graph PowerShell; Business Premium attached to the licence group in the M365 admin center (Entra no longer allows it) → [screenshot](screenshots/licence-group.png)
-- [ ] Users and licence group in the Entra admin center → `screenshots/users-licences.png`
+- [x] 10 Northwind users created with `New-M365User.ps1` (Graph): usage location DE, department, title, manager, licence group + department group. All 10 got Business Premium **through the group**, no licence clicked by hand; break-glass accounts stay unlicensed → [screenshot](screenshots/users-licences.png)
 - [ ] Conditional Access policy list → `screenshots/ca-policies.png`
 - [ ] Sign-in log showing "Report-only: success/failure" for CA001 → `screenshots/ca-report-only.png`
 - [ ] MFA prompt on first sign-in of a test user → `screenshots/mfa-registration.png`
