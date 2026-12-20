@@ -3,7 +3,9 @@
 ## Get a tenant
 - Start a **Microsoft 365 Business Premium** free trial from the Microsoft 365 business plans page (25 licences, about one month). It includes Exchange Online, Teams, SharePoint, **Entra ID P1** (needed for Conditional Access and group-based licensing) and **Intune**.
 - If you are eligible for the Microsoft 365 Developer Program sandbox, that works as well.
-- Use a lab-only tenant name, e.g. `northwind-lab`. Put a reminder in your calendar to cancel the trial before it converts to a paid subscription.
+- Use a lab-only tenant name. Mine: `northwindlabcka.onmicrosoft.com` (Business Premium **EEA, no Teams**: in the EU, Teams is sold separately).
+- **Right after sign-up**, turn off recurring billing (Billing › Your products › Recurring billing: Off). The trial then ends on its expiry date instead of converting to a paid subscription; a card is required to sign up but is not charged. Mine expires on 19 Jan 2027 → [screenshot](../screenshots/trial-cancellation-scheduled.png)
+- The German checkout asks for a VAT ID and an *e-invoice routing ID* (Leitweg-ID): both are for VAT-registered companies and public authorities, so leave them empty for a private lab.
 
 ## Admin accounts
 | Account | Purpose | Roles |

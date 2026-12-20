@@ -20,7 +20,7 @@ Northwind moves e-mail and files to Microsoft 365. IT has to:
 | Item | Value |
 |---|---|
 | Tenant | Microsoft 365 Business Premium trial (25 licences, includes Entra ID P1 + Intune) |
-| Domain | `northwind-lab.onmicrosoft.com` (a custom domain is optional for the lab) |
+| Domain | `northwindlabcka.onmicrosoft.com` (created 2026-12-20; a custom domain is optional for the lab) |
 | Licensing | **Group-based:** member of `LIC_M365_BusinessPremium` → licence assigned automatically |
 | Admin model | Daily work with a normal account; admin roles only on separate `adm-` accounts; 2 break-glass accounts excluded from CA |
 | Usage location | `DE` (required before a licence can be assigned) |

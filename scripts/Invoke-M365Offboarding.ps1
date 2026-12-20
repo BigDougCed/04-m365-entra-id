@@ -8,8 +8,8 @@
     otherwise the mailbox would be deleted 30 days after the licence is gone.
 
 .EXAMPLE
-    .\Invoke-M365Offboarding.ps1 -UserPrincipalName rene.lefevre@northwind-lab.onmicrosoft.com `
-        -ManagerUpn marek.nowak@northwind-lab.onmicrosoft.com -TicketNumber REQ-1077 -WhatIf
+    .\Invoke-M365Offboarding.ps1 -UserPrincipalName rene.lefevre@northwindlabcka.onmicrosoft.com `
+        -ManagerUpn marek.nowak@northwindlabcka.onmicrosoft.com -TicketNumber REQ-1077 -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
 param(

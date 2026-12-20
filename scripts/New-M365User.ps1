@@ -12,7 +12,7 @@
     Columns: FirstName, LastName, Department, JobTitle, Manager (UPN prefix, optional)
 
 .EXAMPLE
-    .\New-M365User.ps1 -CsvPath ..\data\m365-users.csv -Domain northwind-lab.onmicrosoft.com -WhatIf
+    .\New-M365User.ps1 -CsvPath ..\data\m365-users.csv -Domain northwindlabcka.onmicrosoft.com -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(

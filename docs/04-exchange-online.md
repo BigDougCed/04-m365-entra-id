@@ -1,19 +1,19 @@
 # 4 – Exchange Online
 
 ```powershell
-Connect-ExchangeOnline -UserPrincipalName adm-cedric@northwind-lab.onmicrosoft.com
+Connect-ExchangeOnline -UserPrincipalName adm-cedric@northwindlabcka.onmicrosoft.com
 ```
 
 ## Shared mailboxes
 ```powershell
 # info@ for Sales, buchhaltung@ for Accounting
-New-Mailbox -Shared -Name 'Northwind Info' -Alias info -PrimarySmtpAddress info@northwind-lab.onmicrosoft.com
-New-Mailbox -Shared -Name 'Buchhaltung' -Alias buchhaltung -PrimarySmtpAddress buchhaltung@northwind-lab.onmicrosoft.com
+New-Mailbox -Shared -Name 'Northwind Info' -Alias info -PrimarySmtpAddress info@northwindlabcka.onmicrosoft.com
+New-Mailbox -Shared -Name 'Buchhaltung' -Alias buchhaltung -PrimarySmtpAddress buchhaltung@northwindlabcka.onmicrosoft.com
 
 # Read & manage + appear automatically in Outlook
-Add-MailboxPermission -Identity info -User anna.schmidt@northwind-lab.onmicrosoft.com -AccessRights FullAccess -AutoMapping $true
+Add-MailboxPermission -Identity info -User anna.schmidt@northwindlabcka.onmicrosoft.com -AccessRights FullAccess -AutoMapping $true
 # Send as the shared address
-Add-RecipientPermission -Identity info -Trustee anna.schmidt@northwind-lab.onmicrosoft.com -AccessRights SendAs -Confirm:$false
+Add-RecipientPermission -Identity info -Trustee anna.schmidt@northwindlabcka.onmicrosoft.com -AccessRights SendAs -Confirm:$false
 
 # Keep a copy of sent items in the shared mailbox (not only in the user's own mailbox)
 Set-Mailbox info -MessageCopyForSentAsEnabled $true -MessageCopyForSendOnBehalfEnabled $true
@@ -24,7 +24,7 @@ Get-MailboxPermission info | Where-Object User -notlike 'NT AUTHORITY*'
 ## Distribution list
 ```powershell
 New-DistributionGroup -Name 'Alle Mitarbeitenden' -Alias alle -Type Distribution
-Add-DistributionGroupMember -Identity alle -Member anna.schmidt@northwind-lab.onmicrosoft.com
+Add-DistributionGroupMember -Identity alle -Member anna.schmidt@northwindlabcka.onmicrosoft.com
 Set-DistributionGroup alle -RequireSenderAuthenticationEnabled $true   # no external senders
 ```
 
