@@ -1,7 +1,7 @@
 # 1 – Tenant setup
 
 ## Get a tenant
-- Start a **Microsoft 365 Business Premium** free trial from the Microsoft 365 business plans page (25 licences, about one month). It includes Exchange Online, Teams, SharePoint, **Entra ID P1** (needed for Conditional Access and group-based licensing) and **Intune**.
+- Start a **Microsoft 365 Business Premium** free trial from the Microsoft 365 business plans page (25 licences, about one month). It includes Exchange Online, SharePoint (Teams only outside the EU), **Entra ID P1** (needed for Conditional Access and group-based licensing) and **Intune**.
 - If you are eligible for the Microsoft 365 Developer Program sandbox, that works as well.
 - Use a lab-only tenant name. Mine: `northwindlabcka.onmicrosoft.com` (Business Premium **EEA, no Teams**: in the EU, Teams is sold separately).
 - **Right after sign-up**, turn off recurring billing (Billing › Your products › Recurring billing: Off). The trial then ends on its expiry date instead of converting to a paid subscription; a card is required to sign up but is not charged. Mine expires on 19 Jan 2027 → [screenshot](../screenshots/trial-cancellation-scheduled.png)
