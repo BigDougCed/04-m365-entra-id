@@ -7,7 +7,8 @@
 | `GG_Sales`, `GG_Accounting`, … | Security (or Microsoft 365 group for Teams) | Department access (SharePoint, Teams, CA targeting) |
 | `DYN_AllStaff` | Dynamic security (Entra ID P1) | Rule: `(user.accountEnabled -eq true) and (user.userType -eq "Member")` |
 
-Setting it up: Entra admin center › *Groups › LIC_M365_BusinessPremium › Licenses › Assignments* → Business Premium.
+Setting it up (as of Dec 2026): the groups were created with Microsoft Graph PowerShell (`New-MgGroup -SecurityEnabled -MailEnabled:$false`). The licence is attached in the **Microsoft 365 admin center** › *Billing › Licences › Microsoft 365 Business Premium › Groups › Assign licences*. The Entra admin center only **shows** group licences now (*Groups › LIC_… › Licenses*); its banner says adding, removing and reprocessing is only possible in the M365 admin center.
+Status *In der Warteschlange* (queued) right after assigning is normal; it turns *Aktiv* once processed → [screenshot](../screenshots/licence-group.png)
 Check errors under *Licenses*; the most common one is a **missing usage location**.
 
 ## Joiner (new hire)
