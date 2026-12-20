@@ -2,5 +2,10 @@ FirstName,LastName,Department,JobTitle,Manager
 Katrin,Hoffmann,Management,Geschäftsführerin,
 Anna,Schmidt,Sales,Vertriebsleiterin,katrin.hoffmann
 Jürgen,Müller,Sales,Account Manager,anna.schmidt
+Leyla,Yılmaz,Sales,Vertriebsassistentin,anna.schmidt
 Sabine,Weiß,Accounting,Buchhalterin,katrin.hoffmann
+Kwame,Mensah,Accounting,Buchhalter,sabine.weiss
 Marek,Nowak,Warehouse,Lagerleiter,katrin.hoffmann
+Sophie,Krüger,Warehouse,Lagermitarbeiterin,marek.nowak
+Tom,Becker,IT,IT-Administrator (2nd Level),katrin.hoffmann
+Lena,Vogel,IT,IT-Support (1st Level),tom.becker

@@ -77,7 +77,11 @@ $results = foreach ($row in (Import-Csv $CsvPath -Encoding UTF8)) {
     }
 }
 
-$results | Format-Table UPN, Status -AutoSize
+$results | Format-Table UPN, Status -AutoSize | Out-Host
 Write-Host 'Licences are assigned by the group within a few minutes. Check: Entra > Groups > ' -NoNewline
 Write-Host "$LicenceGroup > Licenses." -ForegroundColor Cyan
-Write-Host 'Temporary passwords are in $results (not written to disk). Give them to the manager by phone.' -ForegroundColor Yellow
+Write-Host 'Temporary passwords are returned as objects (not written to disk). Run the script as' -ForegroundColor Yellow
+Write-Host '  $r = .\New-M365User.ps1 ...   and read them with  $r | Select-Object UPN, TempPassword' -ForegroundColor Yellow
+Write-Host 'Give each password to the manager by phone, then: Remove-Variable r' -ForegroundColor Yellow
+# Return the objects: a variable inside the script would be gone when the script ends
+$results
