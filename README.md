@@ -67,6 +67,7 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 - [x] What If: Anna Schmidt · Office 365 Exchange Online · Windows · modern authentication clients · USA (8.8.8.8) → CA001 (MFA) and CA004 (block) apply → [screenshot](screenshots/ca-whatif-usa.png). The same test for `bg-admin1` first showed CA001 and CA003 applying: the break-glass exclusion was missing. Fixed, now all 4 policies list *Benutzer und Gruppen* as the reason they don't apply → [screenshot](screenshots/ca-whatif-breakglass.png) ([details](docs/03-mfa-conditional-access.md#testing))
 - [x] Real sign-in as Anna: sign-in log › Report-only shows **CA001 – Nur Bericht: Erfolgreich** (MFA satisfied) → [screenshot](screenshots/ca-report-only.png) (location and IP removed)
 - [x] Anna registered the Microsoft Authenticator herself at aka.ms/mysecurityinfo → [screenshot](screenshots/mfa-registration.png). With security defaults, new users may skip registration for 14 days, so the help desk walks them through it on day one
+- [x] Go-live: security defaults off, **CA001 and CA002 On** (Anna now must approve in the Authenticator), CA003/CA004 still report-only. Disabling security defaults added 4 Microsoft-managed policies that did not exclude break-glass: exclusions added → [screenshot](screenshots/ca-policies-on.png) · [details](docs/03-mfa-conditional-access.md#go-live-2026-12-21)
 - [ ] Shared mailbox with member permissions → `screenshots/shared-mailbox.png`
 - [ ] Output of `Get-M365MfaReport.ps1` → `screenshots/mfa-report.png`
 

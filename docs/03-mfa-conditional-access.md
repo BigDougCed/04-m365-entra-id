@@ -42,6 +42,14 @@ For each: *Users* → Include all users, **Exclude** `bg-admin1` and `bg-admin2`
 - Grant: Require device to be marked as compliant (Intune compliance from project 05)
 - Report-only until all laptops are enrolled
 
+## Go-live (2026-12-21)
+1. Security defaults → **Disabled** (*Meine Organisation verwendet bedingten Zugriff*)
+2. CA001 and CA002 → **On**; CA003 stays report-only (no admin has a passkey/FIDO2 key yet: On would lock out `adm-cedric`), CA004 stays report-only to collect data first
+3. Test: Anna signs in → must approve in the Authenticator with number matching
+4. **Surprise:** disabling security defaults created four **Microsoft-managed policies** (*Block legacy authentication*, *MFA for all users*, *MFA for admins*, *MFA for Azure Management*), already **On**. They overlap with CA001–CA003, but **did not exclude the break-glass accounts**. Exclusions added, What If for `bg-admin1` re-run → [policy list](../screenshots/ca-policies-on.png)
+
+**Break-glass and mandatory MFA:** since 2024/25 Microsoft enforces MFA for its admin portals (Azure, Entra, Microsoft 365 admin center) **regardless of Conditional Access**. Excluding the break-glass accounts from CA is still right, but they need an MFA method that works in an emergency: current best practice is a **FIDO2 security key or passkey** per account, kept in a safe. Not done in the lab (no hardware keys); documented as the production step.
+
 ## Testing
 **Lab finding (2026-12-21):** the What If test for `bg-admin1` showed **CA001 and CA003 applying** to the break-glass account: the exclusion had been missed in those two policies. CA003 targets the *Global Administrator* role, which the break-glass accounts hold, so once switched on it would have demanded phishing-resistant MFA from the emergency accounts and made them useless in a lockout. Fixed by adding the exclusion; re-test: 0 policies apply to `bg-admin1`. Lesson: run What If for the break-glass accounts **before** any policy goes from report-only to On.
 
