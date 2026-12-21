@@ -64,9 +64,9 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 - [x] 10 Northwind users created with `New-M365User.ps1` (Graph): usage location DE, department, title, manager, licence group + department group. All 10 got Business Premium **through the group**, no licence clicked by hand; break-glass accounts stay unlicensed → [screenshot](screenshots/users-licences.png)
 - [x] Authentication methods: Authenticator, passkeys/FIDO2 and Temporary Access Pass on, SMS and voice off → [screenshot](screenshots/auth-methods.png)
 - [x] Conditional Access CA001–CA004 created in **report-only**, break-glass accounts excluded everywhere → [screenshot](screenshots/ca-policies.png)
-- [x] What If: Anna Schmidt · Office 365 Exchange Online · Windows · modern authentication clients · USA (8.8.8.8) → CA001 (MFA) and CA004 (block) apply → [screenshot](screenshots/ca-whatif-usa.png). The same test for `bg-admin1` first showed CA001 and CA003 applying: the break-glass exclusion was missing. Fixed, now 0 policies apply ([details](docs/03-mfa-conditional-access.md#testing))
-- [ ] Sign-in log showing "Report-only: success/failure" for CA001 → `screenshots/ca-report-only.png`
-- [ ] MFA prompt on first sign-in of a test user → `screenshots/mfa-registration.png`
+- [x] What If: Anna Schmidt · Office 365 Exchange Online · Windows · modern authentication clients · USA (8.8.8.8) → CA001 (MFA) and CA004 (block) apply → [screenshot](screenshots/ca-whatif-usa.png). The same test for `bg-admin1` first showed CA001 and CA003 applying: the break-glass exclusion was missing. Fixed, now all 4 policies list *Benutzer und Gruppen* as the reason they don't apply → [screenshot](screenshots/ca-whatif-breakglass.png) ([details](docs/03-mfa-conditional-access.md#testing))
+- [x] Real sign-in as Anna: sign-in log › Report-only shows **CA001 – Nur Bericht: Erfolgreich** (MFA satisfied) → [screenshot](screenshots/ca-report-only.png) (location and IP removed)
+- [x] Anna registered the Microsoft Authenticator herself at aka.ms/mysecurityinfo → [screenshot](screenshots/mfa-registration.png). With security defaults, new users may skip registration for 14 days, so the help desk walks them through it on day one
 - [ ] Shared mailbox with member permissions → `screenshots/shared-mailbox.png`
 - [ ] Output of `Get-M365MfaReport.ps1` → `screenshots/mfa-report.png`
 
