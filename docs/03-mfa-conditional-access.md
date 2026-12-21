@@ -43,6 +43,8 @@ For each: *Users* → Include all users, **Exclude** `bg-admin1` and `bg-admin2`
 - Report-only until all laptops are enrolled
 
 ## Testing
+**Lab finding (2026-12-21):** the What If test for `bg-admin1` showed **CA001 and CA003 applying** to the break-glass account: the exclusion had been missed in those two policies. CA003 targets the *Global Administrator* role, which the break-glass accounts hold, so once switched on it would have demanded phishing-resistant MFA from the emergency accounts and made them useless in a lockout. Fixed by adding the exclusion; re-test: 0 policies apply to `bg-admin1`. Lesson: run What If for the break-glass accounts **before** any policy goes from report-only to On.
+
 1. **What If** tool (*Conditional Access › Policies › What If*): choose a user, app and location → shows which policies apply
 2. Sign in as a test user in a private browser window
 3. *Sign-in logs* › open the entry › *Conditional Access* and *Report-only* tabs

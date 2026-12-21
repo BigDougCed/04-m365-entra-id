@@ -64,6 +64,7 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 - [x] 10 Northwind users created with `New-M365User.ps1` (Graph): usage location DE, department, title, manager, licence group + department group. All 10 got Business Premium **through the group**, no licence clicked by hand; break-glass accounts stay unlicensed → [screenshot](screenshots/users-licences.png)
 - [x] Authentication methods: Authenticator, passkeys/FIDO2 and Temporary Access Pass on, SMS and voice off → [screenshot](screenshots/auth-methods.png)
 - [x] Conditional Access CA001–CA004 created in **report-only**, break-glass accounts excluded everywhere → [screenshot](screenshots/ca-policies.png)
+- [x] What If: Anna Schmidt · Office 365 Exchange Online · Windows · modern authentication clients · USA (8.8.8.8) → CA001 (MFA) and CA004 (block) apply → [screenshot](screenshots/ca-whatif-usa.png). The same test for `bg-admin1` first showed CA001 and CA003 applying: the break-glass exclusion was missing. Fixed, now 0 policies apply ([details](docs/03-mfa-conditional-access.md#testing))
 - [ ] Sign-in log showing "Report-only: success/failure" for CA001 → `screenshots/ca-report-only.png`
 - [ ] MFA prompt on first sign-in of a test user → `screenshots/mfa-registration.png`
 - [ ] Shared mailbox with member permissions → `screenshots/shared-mailbox.png`
