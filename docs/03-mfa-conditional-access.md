@@ -32,8 +32,10 @@ For each: *Users* → Include all users, **Exclude** `bg-admin1` and `bg-admin2`
 - Report-only until admins have a FIDO2 key or passkey registered
 
 ### CA004-AllUsers-BlockOutsideEU
+- Users: the department groups `GG_Management`, `GG_Sales`, `GG_Accounting`, `GG_Warehouse`, `GG_IT` (exclude break-glass)
 - Conditions › Locations: Include *Any location*, Exclude *EU*
 - Grant: Block
+- **Why groups, not "All users"?** Entra refuses to save a block policy that covers all users including the admin creating it (*"Die konfigurierte Richtlinie blockiert alle Benutzer … Schließen Sie den aktuellen Benutzer aus"*). Targeting the staff groups keeps the admin account in scope of CA001/CA003 instead of excluding it from everything. (Found in the lab, 2026-12-21.)
 
 ### CA005-AllUsers-RequireCompliantDevice
 - Target: Office 365

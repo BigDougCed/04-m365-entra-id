@@ -54,7 +54,7 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 | `CA001-AllUsers-RequireMFA` | All (excl. break-glass) | All cloud apps | Require MFA | Report-only → On |
 | `CA002-AllUsers-BlockLegacyAuth` | All (excl. break-glass) | Client apps: Exchange ActiveSync, other clients | Block | On |
 | `CA003-Admins-RequirePhishResistantMFA` | Directory roles (Global Admin, User Admin, …) | All cloud apps | Authentication strength: phishing-resistant | Report-only |
-| `CA004-AllUsers-BlockOutsideEU` | All (excl. break-glass) | Locations: all except named location "EU" | Block | Report-only |
+| `CA004-AllUsers-BlockOutsideEU` | Department groups `GG_*` (staff; excl. break-glass) | Locations: all except named location "EU" (27 EU countries) | Block | Report-only |
 | `CA005-AllUsers-RequireCompliantDevice` | All (excl. break-glass) | Office 365 | Require compliant device (Intune, [project 05](https://github.com/BigDougCed/05-intune-endpoint-management)) | Report-only |
 
 ## Lab evidence
@@ -62,7 +62,8 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 - [x] Admin model: daily work separated from `adm-cedric` (Global Administrator), two unlicensed break-glass accounts `bg-admin1/2` → [users](screenshots/admin-accounts.png) · [Global Administrator members](screenshots/admin-roles.png)
 - [x] Groups `LIC_M365_BusinessPremium` and `GG_Management/Sales/Accounting/Warehouse/IT` created with Graph PowerShell; Business Premium attached to the licence group in the M365 admin center (Entra no longer allows it) → [screenshot](screenshots/licence-group.png)
 - [x] 10 Northwind users created with `New-M365User.ps1` (Graph): usage location DE, department, title, manager, licence group + department group. All 10 got Business Premium **through the group**, no licence clicked by hand; break-glass accounts stay unlicensed → [screenshot](screenshots/users-licences.png)
-- [ ] Conditional Access policy list → `screenshots/ca-policies.png`
+- [x] Authentication methods: Authenticator, passkeys/FIDO2 and Temporary Access Pass on, SMS and voice off → [screenshot](screenshots/auth-methods.png)
+- [x] Conditional Access CA001–CA004 created in **report-only**, break-glass accounts excluded everywhere → [screenshot](screenshots/ca-policies.png)
 - [ ] Sign-in log showing "Report-only: success/failure" for CA001 → `screenshots/ca-report-only.png`
 - [ ] MFA prompt on first sign-in of a test user → `screenshots/mfa-registration.png`
 - [ ] Shared mailbox with member permissions → `screenshots/shared-mailbox.png`
