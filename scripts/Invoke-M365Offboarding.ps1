@@ -24,7 +24,7 @@ $ErrorActionPreference = 'Stop'
 $scopes = 'User.ReadWrite.All', 'Group.ReadWrite.All', 'Directory.ReadWrite.All'
 $ctx = Get-MgContext
 if (-not $ctx -or ($scopes | Where-Object { $_ -notin $ctx.Scopes })) { Connect-MgGraph -Scopes $scopes -NoWelcome }
-if (-not (Get-ConnectionInformation -ErrorAction SilentlyContinue)) { Connect-ExchangeOnline -ShowBanner:$false }
+if (-not (Get-ConnectionInformation -ErrorAction SilentlyContinue)) { Connect-ExchangeOnline -ShowBanner:$false -DisableWAM }   # -DisableWAM: avoids the WithBroker MissingMethodException when Graph is already loaded
 
 $user = Get-MgUser -UserId $UserPrincipalName -Property Id, DisplayName, AccountEnabled, Mail
 $manager = Get-MgUser -UserId $ManagerUpn -Property Id, DisplayName, Mail
