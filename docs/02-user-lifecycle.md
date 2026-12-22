@@ -33,5 +33,21 @@ Check errors under *Licenses*; the most common one is a **missing usage location
 
 Important: convert the mailbox **before** the licence is removed. After the licence is gone the mailbox is deleted after 30 days.
 
+## Lab test: leaver REQ-1077 (2026-12-22)
+Jürgen Müller (Sales) leaves, manager for the test: Katrin Hoffmann. Run in **PowerShell 7**, dry run with `-WhatIf` first → [output](../screenshots/m365-offboarding.png)
+
+| Check | Result |
+|---|---|
+| Sign-in | `AccountEnabled: False`, sessions revoked |
+| Mailbox | `SharedMailbox`, FullAccess for Katrin, auto-reply DE/EN |
+| Licence | `AssignedLicenses: {}` (freed via the licence group, **after** the mailbox was converted) |
+| Groups | removed from `LIC_M365_BusinessPremium`, `GG_Sales`, distribution list *Alle Mitarbeitenden* |
+| Shared mailboxes | FullAccess and SendAs on `info@` removed |
+| Audit note | `Department: LEAVER 2026-12-22 REQ-1077` |
+
+**Bug found in the test:** the Graph loop also tried to remove the user from the distribution list. Graph can't change Exchange-managed groups (*400: Cannot Update a mail-enabled security groups and or distribution list*), the error did not stop the loop, and the script then printed a **false** "removed from Alle Mitarbeitenden" line (the real removal happened in the Exchange step). Fix: the Graph loop now skips mail-enabled non-Microsoft-365 groups and uses `-ErrorAction Stop`, so a log line is only written when the action really succeeded.
+
+**Lab notes:** Graph and Exchange Online in one session conflict (both bundle MSAL): Graph first, then `Connect-ExchangeOnline -DisableWAM`, in PowerShell 7.
+
 ## Hybrid note
 In a hybrid company, users come from on-prem AD (project 02/03) through **Entra Connect Sync**. Then the leaver is disabled in AD and the change syncs to the cloud. Optional lab extension: install Entra Connect on a member server and sync `OU=Northwind`.
