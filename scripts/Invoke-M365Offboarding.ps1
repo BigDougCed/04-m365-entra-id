@@ -8,8 +8,8 @@
     otherwise the mailbox would be deleted 30 days after the licence is gone.
 
 .EXAMPLE
-    .\Invoke-M365Offboarding.ps1 -UserPrincipalName rene.lefevre@northwindlabcka.onmicrosoft.com `
-        -ManagerUpn marek.nowak@northwindlabcka.onmicrosoft.com -TicketNumber REQ-1077 -WhatIf
+    .\Invoke-M365Offboarding.ps1 -UserPrincipalName juergen.mueller@northwindlabcka.onmicrosoft.com `
+        -ManagerUpn katrin.hoffmann@northwindlabcka.onmicrosoft.com -TicketNumber REQ-1077 -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
 param(
@@ -19,8 +19,12 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-Connect-MgGraph -Scopes 'User.ReadWrite.All', 'Group.ReadWrite.All', 'Directory.ReadWrite.All' -NoWelcome
-Connect-ExchangeOnline -ShowBanner:$false
+# Graph FIRST, then Exchange: both modules bundle the same sign-in library, and the one loaded first wins.
+# Run in PowerShell 7 (Windows PowerShell 5.1 + Graph 2.42 fails with a TypeLoadException).
+$scopes = 'User.ReadWrite.All', 'Group.ReadWrite.All', 'Directory.ReadWrite.All'
+$ctx = Get-MgContext
+if (-not $ctx -or ($scopes | Where-Object { $_ -notin $ctx.Scopes })) { Connect-MgGraph -Scopes $scopes -NoWelcome }
+if (-not (Get-ConnectionInformation -ErrorAction SilentlyContinue)) { Connect-ExchangeOnline -ShowBanner:$false }
 
 $user = Get-MgUser -UserId $UserPrincipalName -Property Id, DisplayName, AccountEnabled, Mail
 $manager = Get-MgUser -UserId $ManagerUpn -Property Id, DisplayName, Mail
@@ -62,7 +66,26 @@ foreach ($g in $memberships) {
         Write-Warning "Could not remove from $name (mail-enabled security / distribution groups need Exchange): $($_.Exception.Message)"
     }
 }
-Write-Step "Removed from $(@($memberships).Count) group(s)"
+Write-Step "Removed from $(@($memberships).Count) group(s) via Graph"
+
+# 4b. Distribution lists and other people's shared mailboxes are Exchange objects: Graph can't change them
+foreach ($dl in Get-DistributionGroup -ResultSize Unlimited) {
+    if (Get-DistributionGroupMember -Identity $dl.Identity -ResultSize Unlimited | Where-Object PrimarySmtpAddress -eq $UserPrincipalName) {
+        Remove-DistributionGroupMember -Identity $dl.Identity -Member $UserPrincipalName -BypassSecurityGroupManagerCheck -Confirm:$false
+        Write-Host "    removed from distribution list $($dl.DisplayName)"
+    }
+}
+foreach ($mbx in Get-Mailbox -RecipientTypeDetails SharedMailbox -ResultSize Unlimited | Where-Object PrimarySmtpAddress -ne $UserPrincipalName) {
+    if (Get-MailboxPermission -Identity $mbx.Identity -User $UserPrincipalName -ErrorAction SilentlyContinue) {
+        Remove-MailboxPermission -Identity $mbx.Identity -User $UserPrincipalName -AccessRights FullAccess -Confirm:$false
+        Write-Host "    FullAccess removed: $($mbx.PrimarySmtpAddress)"
+    }
+    if (Get-RecipientPermission -Identity $mbx.Identity -Trustee $UserPrincipalName -ErrorAction SilentlyContinue) {
+        Remove-RecipientPermission -Identity $mbx.Identity -Trustee $UserPrincipalName -AccessRights SendAs -Confirm:$false
+        Write-Host "    SendAs removed: $($mbx.PrimarySmtpAddress)"
+    }
+}
+Write-Step 'Distribution lists and shared mailbox permissions cleaned up'
 
 # 5. Audit note on the account
 Update-MgUser -UserId $user.Id -Department ("LEAVER {0:yyyy-MM-dd} {1}" -f (Get-Date), $TicketNumber)
