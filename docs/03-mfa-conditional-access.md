@@ -65,3 +65,14 @@ For each: *Users* → Include all users, **Exclude** `bg-admin1` and `bg-admin2`
 5. Document in the ticket (don't write the TAP itself in the ticket)
 
 📸 `screenshots/auth-methods.png`, `screenshots/ca-policies.png`, `screenshots/ca-whatif.png`
+
+## MFA registration report (2026-12-22)
+`scripts/Get-M365MfaReport.ps1` → **2 of 13 users OK (15%)** → [screenshot](../screenshots/mfa-report.png)
+
+| Risk | Users | Assessment / action |
+|---|---|---|
+| CRITICAL (2) | `bg-admin1`, `bg-admin2` | Intentional: excluded from CA so they work in an emergency. Production action: one FIDO2 key per account, stored in a safe (Microsoft's mandatory admin-portal MFA applies anyway) |
+| HIGH (9) | staff not registered yet | Not exposed: CA001 is **On**, so each user must register at the next sign-in. Help desk announces it beforehand (mail to *Alle Mitarbeitenden* + KB article) to avoid surprise calls |
+| OK (2) | `adm-cedric`, Anna | Authenticator registered |
+
+**Lab note:** in Windows PowerShell 5.1, `Connect-MgGraph` (Graph 2.42) failed with *"Die Methode RefreshCacheAsync … hat keine Implementierung"* (TypeLoadException), first after the Exchange Online module was loaded in the same window (both bundle the same sign-in library in different versions), then also in a fresh window. Fix: **PowerShell 7** (`winget install Microsoft.PowerShell`), install the Graph modules there, run the script. Rule of thumb: Exchange Online and Graph in separate windows, Graph scripts in PowerShell 7.

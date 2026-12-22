@@ -45,7 +45,7 @@ Install-Module Microsoft.Graph -Scope CurrentUser
 Install-Module ExchangeOnlineManagement -Scope CurrentUser
 
 .\scripts\New-M365User.ps1 -CsvPath .\data\m365-users.csv -WhatIf
-.\scripts\Get-M365MfaReport.ps1
+.\scripts\Get-M365MfaReport.ps1   # run in PowerShell 7
 ```
 
 ## Conditional Access baseline
@@ -69,7 +69,7 @@ Install-Module ExchangeOnlineManagement -Scope CurrentUser
 - [x] Anna registered the Microsoft Authenticator herself at aka.ms/mysecurityinfo → [screenshot](screenshots/mfa-registration.png). With security defaults, new users may skip registration for 14 days, so the help desk walks them through it on day one
 - [x] Go-live: security defaults off, **CA001 and CA002 On** (Anna now must approve in the Authenticator), CA003/CA004 still report-only. Disabling security defaults added 4 Microsoft-managed policies that did not exclude break-glass: exclusions added → [screenshot](screenshots/ca-policies-on.png) · [details](docs/03-mfa-conditional-access.md#go-live-2026-12-21)
 - [x] Shared mailboxes `info@` (Management, Sales) and `buchhaltung@` (Accounting), FullAccess + SendAs granted by department → [screenshot](screenshots/shared-mailbox.png) · [details](docs/04-exchange-online.md#shared-mailboxes)
-- [ ] Output of `Get-M365MfaReport.ps1` → `screenshots/mfa-report.png`
+- [x] `Get-M365MfaReport.ps1`: 2 of 13 OK, 2 CRITICAL (break-glass, by design: FIDO2 key needed in production), 9 HIGH (forced to register by CA001 at next sign-in) → [screenshot](screenshots/mfa-report.png) · [assessment](docs/03-mfa-conditional-access.md#mfa-registration-report-2026-12-22)
 
 ## Help desk scenarios practised
 | Ticket | Resolution |
