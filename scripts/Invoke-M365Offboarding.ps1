@@ -59,8 +59,12 @@ $memberships = Get-MgUserMemberOf -UserId $user.Id -All |
 foreach ($g in $memberships) {
     $name = $g.AdditionalProperties.displayName
     if ($g.AdditionalProperties.groupTypes -contains 'DynamicMembership') { Write-Host "    skip dynamic group $name"; continue }
+    # Distribution lists / mail-enabled security groups are Exchange objects: Graph returns 400, step 4b handles them
+    if ($g.AdditionalProperties.mailEnabled -and $g.AdditionalProperties.groupTypes -notcontains 'Unified') {
+        Write-Host "    skip $name (Exchange object, handled in step 4b)"; continue
+    }
     try {
-        Remove-MgGroupMemberDirectoryObjectByRef -GroupId $g.Id -DirectoryObjectId $user.Id
+        Remove-MgGroupMemberDirectoryObjectByRef -GroupId $g.Id -DirectoryObjectId $user.Id -ErrorAction Stop
         Write-Host "    removed from $name"
     } catch {
         Write-Warning "Could not remove from $name (mail-enabled security / distribution groups need Exchange): $($_.Exception.Message)"
