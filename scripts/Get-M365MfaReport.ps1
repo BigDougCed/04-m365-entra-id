@@ -17,7 +17,12 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-Connect-MgGraph -Scopes 'AuditLog.Read.All', 'UserAuthenticationMethod.Read.All' -NoWelcome
+$scopes = 'AuditLog.Read.All', 'UserAuthenticationMethod.Read.All'
+$ctx = Get-MgContext
+if (-not $ctx -or ($scopes | Where-Object { $_ -notin $ctx.Scopes })) {
+    # Device code: the browser pop-up is unreliable in Windows PowerShell 5.1
+    Connect-MgGraph -Scopes $scopes -UseDeviceCode -NoWelcome
+}
 
 $details = Get-MgReportAuthenticationMethodUserRegistrationDetail -All
 

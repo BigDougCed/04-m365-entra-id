@@ -49,10 +49,15 @@ Result: 12 entries (info: 4 users × 2 rights, buchhaltung: 2 users × 2 rights)
 
 ## Distribution list
 ```powershell
-New-DistributionGroup -Name 'Alle Mitarbeitenden' -Alias alle -Type Distribution
-Add-DistributionGroupMember -Identity alle -Member anna.schmidt@northwindlabcka.onmicrosoft.com
-Set-DistributionGroup alle -RequireSenderAuthenticationEnabled $true   # no external senders
+New-DistributionGroup -Name "Alle Mitarbeitenden" -Alias alle -Type Distribution
+# All staff = every user mailbox with a department (excludes the admin account)
+Get-User -RecipientTypeDetails UserMailbox | Where-Object Department | ForEach-Object {
+  Add-DistributionGroupMember -Identity alle -Member $_.UserPrincipalName
+}
+Set-DistributionGroup alle -RequireSenderAuthenticationEnabled $true   # no external senders: spammers can't mail the whole company
+Get-DistributionGroupMember alle | Format-Table DisplayName, PrimarySmtpAddress
 ```
+Result: 10 members (all staff, `adm-cedric` not included). Sent-items copy is enabled on both shared mailboxes (see above).
 
 ## Mail flow rule: external sender warning
 ```powershell
